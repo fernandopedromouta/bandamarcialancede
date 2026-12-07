@@ -442,20 +442,10 @@ body {
 }
 .direcao-card {
   text-align: center;
-  padding: 32px 20px;
+  padding: 18px 16px;
   background: var(--white);
   border-radius: 12px;
   border: 1px solid var(--cream-dark);
-}
-.direcao-avatar {
-  width: 80px; height: 80px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display);
-  font-size: 1.4rem; font-weight: 700;
-  margin: 0 auto 16px;
 }
 .direcao-card h3 {
   font-family: var(--font-display);
@@ -484,17 +474,14 @@ body {
   <h3 style="font-family:var(--font-display);color:var(--navy);margin-top:40px;margin-bottom:16px;font-size:1.15rem;">Mesa da Assembleia Geral</h3>
   <div class="direcao-grid">
     <div class="direcao-card">
-      <div class="direcao-avatar">FM</div>
       <h3>Fernando Monteiro</h3>
       <p class="role">Presidente</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">GA</div>
       <h3>Gonçalo Almeida</h3>
       <p class="role">1.º Secretário</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">JP</div>
       <h3>José Pinto</h3>
       <p class="role">2.º Secretário</p>
     </div>
@@ -503,61 +490,46 @@ body {
   <h3 style="font-family:var(--font-display);color:var(--navy);margin-top:36px;margin-bottom:16px;font-size:1.15rem;">Direção</h3>
   <div class="direcao-grid">
     <div class="direcao-card">
-      <div class="direcao-avatar">JM</div>
       <h3>José Alberto Monteiro</h3>
       <p class="role">Presidente</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">NP</div>
       <h3>Nuno Pereira</h3>
       <p class="role">Vice-Presidente</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">AB</div>
       <h3>André Barbosa</h3>
       <p class="role">Tesoureiro</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">CS</div>
       <h3>Carlos Silva</h3>
       <p class="role">1.º Secretário</p>
     </div>
-  </div>
-  <div class="direcao-grid" style="margin-top:12px;">
     <div class="direcao-card">
-      <div class="direcao-avatar">HM</div>
       <h3>Henrique Monteiro</h3>
       <p class="role">2.º Secretário</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">RM</div>
       <h3>Rodrigo Monteiro</h3>
       <p class="role">Vogal</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">IP</div>
       <h3>Inês Pereira</h3>
       <p class="role">Vogal</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">AV</div>
       <h3>António Valente</h3>
       <p class="role">Vogal</p>
     </div>
-  </div>
-  <div class="direcao-grid" style="margin-top:12px;">
     <div class="direcao-card">
-      <div class="direcao-avatar">SM</div>
       <h3>Sérgio Monteiro</h3>
       <p class="role">Vogal</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">JA</div>
       <h3>João Azevedo</h3>
       <p class="role">Vogal Suplente</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">PB</div>
       <h3>Pedro Barbosa</h3>
       <p class="role">Vogal Suplente</p>
     </div>
@@ -566,17 +538,14 @@ body {
   <h3 style="font-family:var(--font-display);color:var(--navy);margin-top:36px;margin-bottom:16px;font-size:1.15rem;">Conselho Fiscal</h3>
   <div class="direcao-grid">
     <div class="direcao-card">
-      <div class="direcao-avatar">PR</div>
       <h3>Paulo Reis</h3>
       <p class="role">Presidente</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">JB</div>
       <h3>José Barbosa</h3>
       <p class="role">Secretário</p>
     </div>
     <div class="direcao-card">
-      <div class="direcao-avatar">MR</div>
       <h3>Mário Rocha</h3>
       <p class="role">Relator</p>
     </div>
@@ -690,13 +659,21 @@ body {
   aspect-ratio: 4/3;
   background: var(--cream-dark);
   border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  border: 2px dashed rgba(0,0,0,0.08);
-  text-align: center;
-  padding: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
+.galeria-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+.galeria-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.galeria-item.wide { grid-column: span 2; }
+@media (max-width: 600px) { .galeria-item.wide { grid-column: span 1; } }
 </style>
 
 <section class="section" id="galeria">
@@ -705,14 +682,15 @@ body {
   <p>Concertos, festivais, ensaios e convívios — imagens que contam a nossa história.</p>
 
   <div class="galeria-grid">
-    <div class="galeria-item">📷 Foto 1<br><small>Concerto</small></div>
-    <div class="galeria-item">📷 Foto 2<br><small>Festival de Bandas</small></div>
-    <div class="galeria-item">📷 Foto 3<br><small>Ensaio</small></div>
-    <div class="galeria-item">📷 Foto 4<br><small>Desfile</small></div>
-    <div class="galeria-item">📷 Foto 5<br><small>Janeiras</small></div>
-    <div class="galeria-item">📷 Foto 6<br><small>Convívio</small></div>
+    <div class="galeria-item wide"><img src="foto1.jpg" alt="Concerto de Natal na Igreja de Santo André" loading="lazy"></div>
+    <div class="galeria-item"><img src="foto2.jpg" alt="Órgãos Sociais da Banda Marcial de Ancede" loading="lazy"></div>
+    <div class="galeria-item"><img src="foto3.jpg" alt="Desfile com estandarte" loading="lazy"></div>
+    <div class="galeria-item wide"><img src="foto4.jpg" alt="Dia Mundial da Música — Banda completa" loading="lazy"></div>
+    <div class="galeria-item"><img src="foto5.jpg" alt="Músicos em desfile" loading="lazy"></div>
+    <div class="galeria-item"><img src="foto6.jpg" alt="Concerto ao ar livre" loading="lazy"></div>
+    <div class="galeria-item"><img src="foto7.jpg" alt="Aluna da Escola de Música" loading="lazy"></div>
+    <div class="galeria-item"><img src="foto8.jpg" alt="Banda em festa popular" loading="lazy"></div>
   </div>
-  <p class="direcao-note">Envia-nos as tuas fotos da Banda! Substituiremos estes placeholders pelas imagens reais.</p>
 </section>
 
 <!-- NOTÍCIAS -->
@@ -852,12 +830,11 @@ body {
       <div class="contacto-item">
         <h3>Contacto</h3>
         <p>Telefone: a definir<br>
-        Email: <a href="mailto:geral@bandamarcialancede.pt">geral@bandamarcialancede.pt</a></p>
+        Email: <a href="mailto:bandamarcialancede@gmail.com">bandamarcialancede@gmail.com</a></p>
       </div>
       <div class="contacto-item">
         <h3>Redes sociais</h3>
-        <p><a href="#">Facebook</a><br>
-        <a href="#">Instagram</a></p>
+        <p><a href="https://www.facebook.com/BandaMarcialdeAncede" target="_blank">Facebook</a></p>
       </div>
       <div class="contacto-item">
         <h3>Ensaios</h3>
@@ -865,7 +842,6 @@ body {
       </div>
     </div>
 
-    <div class="map-container">🗺️ Mapa com localização — a integrar com Google Maps</div>
   </div>
 </section>
 
